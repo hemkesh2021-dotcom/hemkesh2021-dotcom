@@ -245,7 +245,7 @@ def('sentinel', {
   build(p) {
     let y = banner(p, p.pad, {
       kicker: 'FEATURED SYSTEM // 02', title: '02 / SENTINEL', sub: 'Self-hosted edge-AI surveillance',
-      badge: 'PROTOTYPE COMPLETE // ITERATING', stack: 'JETSON · YOLO · TENSORRT · LFM2-VL · FLASK'
+      badge: 'V2 BETA // RELEASED', stack: 'JETSON · YOLO · TENSORRT · LFM3-VL · FLASK'
     });
     return y + p.pad;
   }
@@ -274,7 +274,7 @@ def('sentinel-overview-details', {
       ]
     });
     y += p.gap * 0.7;
-    y = meta(p, y, { text: 'STACK · Python · YOLOv8n TensorRT · ByteTrack · DeepFace · LFM2-VL 1.6B', accent: C.orange });
+    y = meta(p, y, { text: 'STACK · Python · YOLOv8n TensorRT · ByteTrack · DeepFace · LFM3-VL-2B', accent: C.orange });
     y += p.gap * 0.5;
     y = meta(p, y, { text: 'RUNTIME · llama.cpp · Flask · NVIDIA Jetson · ONVIF / RTSP', accent: C.cyan });
     return y + p.pad;
@@ -286,7 +286,7 @@ const STAGES = [
   ['sentinel-prototype', C.cyan, 'SENTINEL // STAGE 01', 'Completed prototype', 'PROTOTYPE // COMPLETE'],
   ['sentinel-deployment', C.orange, 'SENTINEL // STAGE 02', 'Deployment engineering', 'DEPLOYMENT // ENGINEERED'],
   ['sentinel-improvement', C.cyan, 'SENTINEL // STAGE 03', 'Active improvement process', 'IMPROVEMENT // ACTIVE'],
-  ['sentinel-v2', C.orange, 'SENTINEL // STAGE 04', 'Version 2 beta in development', 'Q1 2027 // TENTATIVE']
+  ['sentinel-v2', C.orange, 'SENTINEL // STAGE 04', 'Version 2 beta released', '16 NOV 2026']
 ];
 STAGES.forEach(([id, accent, kicker, title, badge]) => {
   def(id, {
@@ -322,14 +322,13 @@ const DETAILS = [
       'Upgrade the responsive web experience and prepare Android / iOS client support'],
     'STATUS · PROTOTYPE COMPLETE // IMPROVEMENT PROCESS ACTIVE',
     'SENTINEL active improvement work — memory, reliability, security, PTZ behavior, and responsive clients'],
-  ['sentinel-v2-details', C.orange, 'STAGE 04 // V2 BETA ROADMAP', 'A ground-up rebuild of the v1 prototype. Beta may release in Q1 2027 (tentative).',
-    ['Evidence-based threat engine with calibrated uncertainty scoring',
-      'Resource-bounded scheduler keeps perception alive under a memory cap',
-      'Published Orin Nano 8 GB benchmark with a reproducible replay harness',
-      'PTZ active perception physical centring and full-res crops',
-      'Hardened deployment auth, secrets, and durable alert delivery'],
-    'STATUS · V2 IN DEVELOPMENT // BETA Q1 2027 (TENTATIVE)',
-    'SENTINEL version 2 beta roadmap — evidence-based threat engine, resource-bounded scheduler, published Orin Nano benchmark, PTZ active perception, and hardened deployment']
+  ['sentinel-v2-details', C.orange, 'STAGE 04 // RELEASE HIGHLIGHTS', 'The beta adds an installation package for testers with their own Jetson.',
+    ['Install under your own account without sudo. Verify the archive with its SHA-256 checksum.',
+     'Scene analysis and chat now use LFM3-VL-2B by default.',
+     'The dashboard adds Settings and an Ask panel for questions about live and recorded scenes.',
+     'The published archive passed offline checks. A full launch from the package remains unverified.'],
+    'EXPERIMENTAL BETA // NOT APPROVED FOR PRODUCTION',
+    'SENTINEL v2 beta highlights and testing limits']
 ];
 DETAILS.forEach(([id, accent, kicker, sub, items, metaText, title]) => {
   def(id, {
@@ -354,25 +353,25 @@ DETAILS.forEach(([id, accent, kicker, sub, items, metaText, title]) => {
 
 /* Alpha checkpoint: reuse the matrix components, with the existing Python blue
    from the profile language palette as a restrained, distinct release accent. */
-def('sentinel-alpha', {
+def('sentinel-beta', {
   accent: '#3572A5',
-  title: 'SENTINEL alpha release — v2.0.0-alpha.2 experimental pre-release; not production-accepted',
+  title: 'SENTINEL beta release — v2.0.0-beta.1 experimental pre-release; not production-accepted',
   build(p) {
     let y = stage(p, p.pad, {
-      kicker: 'SENTINEL // REVIEW CHECKPOINT', title: 'Alpha release · v2.0.0-alpha.2',
+      kicker: 'SENTINEL // PUBLIC BETA', title: 'SENTINEL v2.0.0-beta.1',
       badge: 'EXPERIMENTAL // PRE-RELEASE'
     });
     y = meta(p, y + p.gap, {
-      text: 'Published 21 October 2026 for the review checkpoint. Not production-accepted.'
+      text: 'Released 16 November 2026 for Jetson testers.'
     });
     y = cards(p, y + p.gap, {
       cols: 2, tfs: 17, items: [
-        { tag: 'GUARDED VALIDATION', title: 'Jetson Orin Nano', body: 'Guarded validation runs of face recognition, local VLM chat, scene analysis, and the live dashboard.' },
+        { tag: 'TESTER PACKAGE', title: 'Jetson Orin Nano', body: 'The release includes an installer, a checksum and a quickstart for testers.' },
         { tag: 'LIMITATIONS', title: 'Validation remains open', body: 'Face recognition remains pending validation. Chat is not admitted for production use.' }
       ]
     });
     y = meta(p, y + p.gap, {
-      text: 'Beta may release in Q1 2027 (tentative).'
+      text: 'Experimental release. A full launch from the package remains unverified.'
     });
     return y + p.pad;
   }
@@ -511,3 +510,4 @@ async function buildAll(dir, only = []) {
   log(written.join('\n'));
   log('total files: ' + written.length);
 }
+
