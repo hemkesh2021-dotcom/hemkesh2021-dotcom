@@ -167,6 +167,10 @@
   <a href="https://github.com/hemkesh2021-dotcom/Sentinel_Surveillance/blob/v2.0.0-beta.1/packaging/beta-install/QUICKSTART.md">Tester quickstart</a>
   ·
   <a href="https://github.com/hemkesh2021-dotcom/Sentinel_Surveillance/blob/master/SECURITY.md#current-security-boundaries">Current v2 security guidance</a>
+  ·
+  <a href="https://hemkesh2021-dotcom.github.io/sentinel-site/#dashboard">Try the interactive browser demo</a>
+  <br />
+  <sub>Explore incidents and the dashboard with a scripted scene. No camera or Jetson required.</sub>
 </p>
 
 <a id="sentinel-v2"></a>
