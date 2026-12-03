@@ -162,13 +162,11 @@
 </a>
 
 <p align="center">
-  <a href="https://github.com/hemkesh2021-dotcom/Sentinel_Surveillance/releases/tag/v2.0.0-beta.1">View v2.0.0-beta.1 release</a>
-  ·
-  <a href="https://github.com/hemkesh2021-dotcom/Sentinel_Surveillance/blob/v2.0.0-beta.1/packaging/beta-install/QUICKSTART.md">Tester quickstart</a>
-  ·
-  <a href="https://github.com/hemkesh2021-dotcom/Sentinel_Surveillance/blob/master/SECURITY.md#current-security-boundaries">Current v2 security guidance</a>
-  ·
-  <a href="https://hemkesh2021-dotcom.github.io/sentinel-site/#dashboard">Try the interactive browser demo</a>
+  <a href="https://github.com/hemkesh2021-dotcom/Sentinel_Surveillance/releases/tag/v2.0.0-beta.1"><img src="./assets/matrix-v8/button-sentinel-beta-release.svg" width="240" alt="View v2.0.0-beta.1 release" /></a>
+  <a href="https://github.com/hemkesh2021-dotcom/Sentinel_Surveillance/blob/v2.0.0-beta.1/packaging/beta-install/QUICKSTART.md"><img src="./assets/matrix-v8/button-sentinel-quickstart.svg" width="240" alt="Tester quickstart" /></a>
+  <br />
+  <a href="https://github.com/hemkesh2021-dotcom/Sentinel_Surveillance/blob/master/SECURITY.md#current-security-boundaries"><img src="./assets/matrix-v8/button-sentinel-security.svg" width="240" alt="Current v2 security guidance" /></a>
+  <a href="https://hemkesh2021-dotcom.github.io/sentinel-site/#dashboard"><img src="./assets/matrix-v8/button-sentinel-demo.svg" width="240" alt="Try the interactive browser demo" /></a>
   <br />
   <sub>Explore incidents and the dashboard with a scripted scene. No camera or Jetson required.</sub>
 </p>

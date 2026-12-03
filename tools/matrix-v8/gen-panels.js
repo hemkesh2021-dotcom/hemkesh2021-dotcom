@@ -467,7 +467,11 @@ def('footer', {
 /* buttons — fixed size, one variant */
 const BUTTONS = [
   ['button-projects', 'Explore projects', C.cyan],
-  ['button-linkedin', 'LinkedIn', C.orange]
+  ['button-linkedin', 'LinkedIn', C.orange],
+  ['button-sentinel-beta-release', 'v2.0.0-beta.1 release', C.cyan],
+  ['button-sentinel-quickstart', 'Tester quickstart', C.orange],
+  ['button-sentinel-security', 'v2 security guidance', C.cyan],
+  ['button-sentinel-demo', 'Interactive browser demo', C.orange]
 ];
 
 function buildButton(label, accent) {
