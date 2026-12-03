@@ -187,11 +187,11 @@ def('systems', {
 /* AEGIS */
 def('aegis', {
   accent: C.cyan, bg: C.beige,
-  title: 'AEGIS — completed and verified agentic banking complaint resolution system',
+  title: 'AEGIS v4.0.1 — agentic banking complaint resolution',
   build(p) {
     let y = banner(p, p.pad, {
       kicker: 'FEATURED SYSTEM // 01', title: '01 / AEGIS', sub: 'Agentic banking complaint resolution',
-      badge: 'COMPLETED // VERIFIED', stack: 'JAVA 21 · SPRING BOOT · PYTHON · RAG · PGVECTOR'
+      badge: 'V4.0.1 // RELEASED', stack: 'JAVA 21 · SPRING BOOT · PYTHON · RAG · PGVECTOR'
     });
     return y + p.pad;
   }
@@ -218,7 +218,7 @@ def('aegis-engineering-details', {
       items: [
         'DistilBERT classification with local inference and deterministic fallback',
         'Hybrid pgvector semantic retrieval plus BM25 keyword retrieval',
-        'NVIDIA NIM drafting with deterministic template-engine fallback',
+        'Server-side drafting supports NVIDIA NIM, Ollama, and other providers, with a deterministic template fallback',
         'Grounding gates block invented figures, contacts, and template debris',
         'PII redaction, OIDC roles, maker-checker approval, rate limits, and append-only audit',
         'Human edits become labelled feedback through an exportable learning loop'
@@ -227,13 +227,17 @@ def('aegis-engineering-details', {
     y += p.gap;
     y = stats(p, y, {
       vfs: 26, items: [
-        { value: '77.3%', label: 'TEMPORAL ACCURACY' },
-        { value: '774 ms', label: 'P95 LATENCY' },
-        { value: '~63/s', label: 'REQUESTS' }
+        { value: '77.3%', label: 'CFPB CLASSIFICATION' },
+        { value: '774 ms', label: '/API/EVAL P95' },
+        { value: '~63', label: 'MIXED LOAD REQ/S' }
       ]
     });
     y += p.gap * 0.7;
-    y = meta(p, y, { text: 'STACK · Java 21 · Spring Boot · Python · RAG · pgvector · NVIDIA NIM · Docker', accent: C.orange });
+    y = meta(p, y, { text: 'BENCHMARK · 220 CFPB holdout cases; /api/eval p95 excludes LLM and DB writes', accent: C.cyan });
+    y += p.gap * 0.5;
+    y = meta(p, y, { text: 'MIXED LOAD · Aggregate across evaluation and status requests', accent: C.cyan });
+    y += p.gap * 0.5;
+    y = meta(p, y, { text: 'STACK · Java 21 · Spring Boot · Python · RAG · pgvector · Docker', accent: C.orange });
     return y + p.pad;
   }
 });
@@ -245,7 +249,7 @@ def('sentinel', {
   build(p) {
     let y = banner(p, p.pad, {
       kicker: 'FEATURED SYSTEM // 02', title: '02 / SENTINEL', sub: 'Self-hosted edge-AI surveillance',
-      badge: 'V2 BETA // RELEASED', stack: 'JETSON · YOLO · TENSORRT · LFM3-VL · FLASK'
+      badge: 'V2 BETA // RELEASED', stack: 'JETSON · YOLO · TENSORRT · BYTETRACK'
     });
     return y + p.pad;
   }
@@ -257,7 +261,7 @@ def('sentinel-overview-details', {
   build(p) {
     let y = p.pad;
     const ipad = 18 * p.k, kfs = p.fs(11), sfs = p.fs(14);
-    const sub = 'Detects, identifies, understands, and alerts locally on NVIDIA Jetson.';
+    const sub = 'Processes CCTV locally on Jetson and records incidents for review.';
     const subL = wrap(sub, Math.floor((p.cw - ipad * 3) / (sfs * 0.62)));
     const hh = ipad * 1.8 + kfs * 1.7 + subL.length * sfs * 1.5;
     p.add(shell(p, p.pad, y, p.cw, hh, { r: Math.round(14 * p.k) }) +
@@ -265,26 +269,27 @@ def('sentinel-overview-details', {
       txt(p.pad + ipad + 14 * p.k, y + ipad * 0.9 + kfs, 'LOCAL EDGE-AI SURVEILLANCE PIPELINE', { s: kfs, w: 800, fill: C.orange, ls: 1.5 }) +
       lines(p.pad + ipad + 14 * p.k, y + ipad * 0.9 + kfs * 1.7 + sfs, subL, { s: sfs, lh: sfs * 1.5, fill: C.ink }));
     y += hh + p.gap;
-    y = flow(p, y, { nodes: ['RTSP camera', 'tracking', 'face recognition', 'local VLM', 'dashboard + alerts'] });
+    y = flow(p, y, { nodes: ['RTSP camera', 'detect + track', 'zone rules', 'incidents', 'local dashboard'] });
     y += p.gap;
     y = steps(p, y, {
       items: [
-        'Completed working prototype with local inference end to end',
-        'Improvement work remains active across reliability, security, and UX'
+        'Core detection and tracking run independently of face recognition and the vision model',
+        'Experimental face recognition: DeepFace with YuNet + Facenet512; validation pending',
+        'LFM3-VL-2B scene analysis and chat are experimental'
       ]
     });
     y += p.gap * 0.7;
-    y = meta(p, y, { text: 'STACK · Python · YOLOv8n TensorRT · ByteTrack · DeepFace · LFM3-VL-2B', accent: C.orange });
+    y = meta(p, y, { text: 'STACK · Python · YOLOv8n TensorRT · ByteTrack · SQLite', accent: C.orange });
     y += p.gap * 0.5;
-    y = meta(p, y, { text: 'RUNTIME · llama.cpp · Flask · NVIDIA Jetson · ONVIF / RTSP', accent: C.cyan });
+    y = meta(p, y, { text: 'RUNTIME · Python stdlib HTTP dashboard (loopback only) · Jetson', accent: C.cyan });
     return y + p.pad;
   }
 });
 
 /* stage banners + detail panels */
 const STAGES = [
-  ['sentinel-prototype', C.cyan, 'SENTINEL // STAGE 01', 'Completed prototype', 'PROTOTYPE // COMPLETE'],
-  ['sentinel-deployment', C.orange, 'SENTINEL // STAGE 02', 'Deployment engineering', 'DEPLOYMENT // ENGINEERED'],
+  ['sentinel-prototype', C.cyan, 'SENTINEL // STAGE 01', 'Legacy v1 prototype', 'V1 // HISTORICAL'],
+  ['sentinel-deployment', C.orange, 'SENTINEL // STAGE 02', 'Legacy v1 deployment', 'V1 // HISTORICAL'],
   ['sentinel-improvement', C.cyan, 'SENTINEL // STAGE 03', 'Active improvement process', 'IMPROVEMENT // ACTIVE'],
   ['sentinel-v2', C.orange, 'SENTINEL // STAGE 04', 'Version 2 beta released', '16 NOV 2026']
 ];
@@ -296,7 +301,7 @@ STAGES.forEach(([id, accent, kicker, title, badge]) => {
 });
 
 const DETAILS = [
-  ['sentinel-prototype-details', C.cyan, 'STAGE 01 // WORKING PROTOTYPE', 'A complete local vision-to-alert workflow tested on Jetson hardware.',
+  ['sentinel-prototype-details', C.cyan, 'STAGE 01 // LEGACY V1 PROTOTYPE', 'A complete local vision-to-alert workflow tested on Jetson hardware.',
     ['YOLOv8n TensorRT person detection with ByteTrack tracking',
       'DeepFace, Facenet512, and YuNet face recognition with session Re-ID',
       'LFM2-VL 1.6B scene understanding through GPU-accelerated llama.cpp',
@@ -307,7 +312,7 @@ const DETAILS = [
       'Tested on Jetson Orin Nano Super 8 GB with an ONVIF / RTSP camera'],
     'PROTOTYPE STATE · COMPLETE // VERIFIED ON EDGE HARDWARE',
     'SENTINEL completed prototype details — detection, tracking, face recognition, local VLM analysis, dashboard, alerts, and Jetson test hardware'],
-  ['sentinel-deployment-details', C.orange, 'STAGE 02 // EDGE RUNTIME', 'Deployment is structured for constrained shared-memory edge hardware.',
+  ['sentinel-deployment-details', C.orange, 'STAGE 02 // LEGACY V1 RUNTIME', 'Deployment is structured for constrained shared-memory edge hardware.',
     ["Unified-memory mode lets the VLM use Jetson's shared CPU / GPU memory pool",
       'Headless startup launches the VLM first, then surveillance and dashboard services',
       'llama-server, Python inference, and Flask run as isolated processes',

@@ -80,7 +80,7 @@
 <picture>
   <source media="(max-width: 560px)" srcset="./assets/matrix-v8/aegis-mobile.svg" />
   <source media="(max-width: 1000px)" srcset="./assets/matrix-v8/aegis-tablet.svg" />
-  <img src="./assets/matrix-v8/aegis-desktop.svg" width="100%" alt="AEGIS — completed and verified agentic banking complaint resolution system" />
+  <img src="./assets/matrix-v8/aegis-desktop.svg" width="100%" alt="AEGIS v4.0.1 — agentic banking complaint resolution" />
 </picture>
 </a>
 
@@ -115,25 +115,25 @@
 <picture>
   <source media="(max-width: 560px)" srcset="./assets/matrix-v8/sentinel-prototype-mobile.svg" />
   <source media="(max-width: 1000px)" srcset="./assets/matrix-v8/sentinel-prototype-tablet.svg" />
-  <img src="./assets/matrix-v8/sentinel-prototype-desktop.svg" width="100%" alt="SENTINEL stage 01 — completed prototype" />
+  <img src="./assets/matrix-v8/sentinel-prototype-desktop.svg" width="100%" alt="SENTINEL stage 01 — legacy v1 prototype" />
 </picture>
 
 <picture>
   <source media="(max-width: 560px)" srcset="./assets/matrix-v8/sentinel-prototype-details-mobile.svg" />
   <source media="(max-width: 1000px)" srcset="./assets/matrix-v8/sentinel-prototype-details-tablet.svg" />
-  <img src="./assets/matrix-v8/sentinel-prototype-details-desktop.svg" width="100%" alt="SENTINEL completed prototype details — detection, tracking, face recognition, local VLM analysis, dashboard, alerts, and Jetson test hardware" />
+  <img src="./assets/matrix-v8/sentinel-prototype-details-desktop.svg" width="100%" alt="SENTINEL legacy v1 prototype details — detection, tracking, face recognition, local VLM analysis, dashboard, alerts, and Jetson test hardware" />
 </picture>
 
 <picture>
   <source media="(max-width: 560px)" srcset="./assets/matrix-v8/sentinel-deployment-mobile.svg" />
   <source media="(max-width: 1000px)" srcset="./assets/matrix-v8/sentinel-deployment-tablet.svg" />
-  <img src="./assets/matrix-v8/sentinel-deployment-desktop.svg" width="100%" alt="SENTINEL stage 02 — deployment engineering" />
+  <img src="./assets/matrix-v8/sentinel-deployment-desktop.svg" width="100%" alt="SENTINEL stage 02 — legacy v1 deployment" />
 </picture>
 
 <picture>
   <source media="(max-width: 560px)" srcset="./assets/matrix-v8/sentinel-deployment-details-mobile.svg" />
   <source media="(max-width: 1000px)" srcset="./assets/matrix-v8/sentinel-deployment-details-tablet.svg" />
-  <img src="./assets/matrix-v8/sentinel-deployment-details-desktop.svg" width="100%" alt="SENTINEL deployment engineering — unified-memory operation, startup order, process isolation, and atomic state exchange" />
+  <img src="./assets/matrix-v8/sentinel-deployment-details-desktop.svg" width="100%" alt="SENTINEL legacy v1 deployment engineering — unified-memory operation, startup order, process isolation, and atomic state exchange" />
 </picture>
 
 <picture>
@@ -165,6 +165,8 @@
   <a href="https://github.com/hemkesh2021-dotcom/Sentinel_Surveillance/releases/tag/v2.0.0-beta.1">View v2.0.0-beta.1 release</a>
   ·
   <a href="https://github.com/hemkesh2021-dotcom/Sentinel_Surveillance/blob/v2.0.0-beta.1/packaging/beta-install/QUICKSTART.md">Tester quickstart</a>
+  ·
+  <a href="https://github.com/hemkesh2021-dotcom/Sentinel_Surveillance/blob/master/SECURITY.md#current-security-boundaries">Current v2 security guidance</a>
 </p>
 
 <a id="sentinel-v2"></a>
