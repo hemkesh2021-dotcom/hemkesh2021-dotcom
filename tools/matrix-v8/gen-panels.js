@@ -467,7 +467,7 @@ def('footer', {
 /* buttons — fixed size, one variant */
 const BUTTONS = [
   ['button-projects', 'Explore projects', C.cyan],
-  ['button-portfolio', 'Portfolio', C.orange],
+  ['button-portfolio', 'Portfolio', C.orange, true],
   ['button-linkedin', 'LinkedIn', C.orange],
   ['button-sentinel-beta-release', 'v2.0.0-beta.1 release', C.cyan],
   ['button-sentinel-quickstart', 'Tester quickstart', C.orange],
@@ -513,8 +513,11 @@ async function buildAll(dir, only = []) {
       written.push(`${spec.id}-${suffix} ${p.W}x${Math.round(h)}`);
     }
   }
-  for (const [id, label, accent] of BUTTONS.filter(([id]) => !only.length || only.includes(id))) {
-    await saveFile(`${dir}/${id}.svg`, buildButton(label, accent));
+  for (const [id, label, accent, inverted = false] of BUTTONS.filter(([id]) => !only.length || only.includes(id))) {
+    const svg = buildButton(label, accent);
+    const colored = inverted ? svg.replace(/#[0-9A-Fa-f]{6}\b/g, (hex) =>
+      '#' + (0xFFFFFF - Number.parseInt(hex.slice(1), 16)).toString(16).padStart(6, '0').toUpperCase()) : svg;
+    await saveFile(`${dir}/${id}.svg`, colored);
     written.push(id);
   }
   log(written.join('\n'));
