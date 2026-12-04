@@ -467,7 +467,7 @@ def('footer', {
 /* buttons — fixed size, one variant */
 const BUTTONS = [
   ['button-projects', 'Explore projects', C.cyan],
-  ['button-portfolio', 'Portfolio', C.orange, true],
+  ['button-portfolio-gold', 'Portfolio', C.orange],
   ['button-linkedin', 'LinkedIn', C.orange],
   ['button-sentinel-beta-release', 'v2.0.0-beta.1 release', C.cyan],
   ['button-sentinel-quickstart', 'Tester quickstart', C.orange],
@@ -497,6 +497,35 @@ function buildButton(label, accent) {
 </svg>`;
 }
 
+function buildPortfolioGold() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="76" viewBox="0 0 300 76" role="img" aria-labelledby="title">
+<title id="title">Portfolio</title>
+<defs>
+  <linearGradient id="plate" x2="0" y2="1" x1="0" y1="0" gradientUnits="objectBoundingBox"><stop stop-color="#49301A"/><stop offset=".23" stop-color="#2D1C10"/><stop offset=".56" stop-color="#17100B"/><stop offset=".82" stop-color="#18110C"/><stop offset="1" stop-color="#2C1C0F"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#FFF0B0"/><stop offset=".24" stop-color="#CB933F"/><stop offset=".55" stop-color="#68421C"/><stop offset=".82" stop-color="#B07226"/><stop offset="1" stop-color="#FFDC80"/></linearGradient>
+  <linearGradient id="sheen"><stop stop-color="#FFE7A1" stop-opacity="0"/><stop offset=".52" stop-color="#FFE7A1" stop-opacity=".22"/><stop offset="1" stop-color="#FFE7A1" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glint"><stop stop-color="#FFE8A2" stop-opacity=".25"/><stop offset="1" stop-color="#F1B94E" stop-opacity="0"/></radialGradient>
+  <filter id="glow" x="-15%" y="-50%" width="130%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>
+  <clipPath id="capsule"><rect x="5" y="5" width="290" height="66" rx="33"/></clipPath>
+</defs>
+<rect x="5" y="8" width="290" height="65" rx="32.5" fill="#8B5321" opacity=".48" filter="url(#glow)"/>
+<rect x="5" y="8" width="290" height="65" rx="32.5" fill="#100A06"/>
+<rect x="5" y="5" width="290" height="66" rx="33" fill="url(#plate)"/>
+<rect x="6" y="6" width="288" height="64" rx="32" fill="none" stroke="#FFB746" stroke-width="2.6" opacity=".75" filter="url(#glow)"/>
+<rect x="6" y="6" width="288" height="64" rx="32" fill="none" stroke="url(#gold)" stroke-width="1.5"/>
+<rect x="10" y="10" width="280" height="56" rx="28" fill="none" stroke="#FFDC91" stroke-opacity=".13"/>
+<path d="M22 22Q30 12 50 12H248" fill="none" stroke="#FFDF94" stroke-opacity=".38" stroke-linecap="round"/>
+<path d="M18 52Q27 65 49 65H250Q273 65 283 53" fill="none" stroke="#0B0604" stroke-opacity=".8" stroke-linecap="round"/>
+<g clip-path="url(#capsule)"><ellipse cx="95" cy="8" rx="112" ry="25" fill="url(#glint)"/><rect x="-110" y="5" width="110" height="66" fill="url(#sheen)"><animate attributeName="x" from="-110" to="300" dur="4s" repeatCount="indefinite"/></rect></g>
+<circle cx="34" cy="38" r="9" fill="#FFB43B" opacity=".48" filter="url(#glow)"/>
+<circle cx="34" cy="38" r="4.5" fill="#FFE3A1"><animate attributeName="r" values="3.5;5.5;3.5" dur="2.4s" repeatCount="indefinite"/></circle>
+<circle cx="34" cy="38" r="4.5" fill="none" stroke="#FFC866" stroke-opacity=".5"><animate attributeName="r" values="4.5;12" dur="2.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".5;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<text aria-hidden="true" x="54" y="44.76" fill="#080503" opacity=".85" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600">Portfolio</text>
+<text x="54" y="43.76" fill="#FFF2D6" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600">Portfolio</text>
+<text x="272" y="44" fill="#FFDA87" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="17" font-weight="700" text-anchor="middle">↗</text>
+</svg>`;
+}
+
 /* ---------- runner ---------- */
 async function buildAll(dir, only = []) {
   FONT_CSS = '';
@@ -513,11 +542,9 @@ async function buildAll(dir, only = []) {
       written.push(`${spec.id}-${suffix} ${p.W}x${Math.round(h)}`);
     }
   }
-  for (const [id, label, accent, inverted = false] of BUTTONS.filter(([id]) => !only.length || only.includes(id))) {
-    const svg = buildButton(label, accent);
-    const colored = inverted ? svg.replace(/#[0-9A-Fa-f]{6}\b/g, (hex) =>
-      '#' + (0xFFFFFF - Number.parseInt(hex.slice(1), 16)).toString(16).padStart(6, '0').toUpperCase()) : svg;
-    await saveFile(`${dir}/${id}.svg`, colored);
+  for (const [id, label, accent] of BUTTONS.filter(([id]) => !only.length || only.includes(id) || (id === 'button-portfolio-gold' && only.includes('button-portfolio')))) {
+    const svg = id === 'button-portfolio-gold' ? buildPortfolioGold() : buildButton(label, accent);
+    await saveFile(`${dir}/${id}.svg`, svg);
     written.push(id);
   }
   log(written.join('\n'));
