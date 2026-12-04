@@ -467,6 +467,7 @@ def('footer', {
 /* buttons — fixed size, one variant */
 const BUTTONS = [
   ['button-projects', 'Explore projects', C.cyan],
+  ['button-portfolio', 'Portfolio', C.orange],
   ['button-linkedin', 'LinkedIn', C.orange],
   ['button-sentinel-beta-release', 'v2.0.0-beta.1 release', C.cyan],
   ['button-sentinel-quickstart', 'Tester quickstart', C.orange],
